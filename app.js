@@ -184,13 +184,26 @@
   }
 
   // ---------- MAPS ----------
+  function addBaseLayers(mapInstance) {
+    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    });
+    const gsiPale = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">國土地理院</a>',
+      maxZoom: 18
+    });
+    osm.addTo(mapInstance);
+    L.control.layers({
+      "街道地圖 (OSM)": osm,
+      "日本淡色地圖 (國土地理院)": gsiPale
+    }, null, { position: "topright" }).addTo(mapInstance);
+  }
+
   function initInlineMap() {
     if (inlineMap) return;
     inlineMap = L.map("inlineMap", { zoomControl: true }).setView([35.6945, 139.7968], 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 19
-    }).addTo(inlineMap);
+    addBaseLayers(inlineMap);
     inlineLayerGroup = L.layerGroup().addTo(inlineMap);
   }
 
@@ -238,10 +251,7 @@
   function initFullMap() {
     if (fullMap) return;
     fullMap = L.map("fullMap", { zoomControl: true }).setView([38.5, 140.2], 6);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 19
-    }).addTo(fullMap);
+    addBaseLayers(fullMap);
     fullLayerGroup = L.layerGroup().addTo(fullMap);
     renderMapFilterStrip();
   }
