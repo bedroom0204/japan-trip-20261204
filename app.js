@@ -520,29 +520,53 @@
     document.getElementById("vaultToggleBtn").style.display = "none";
     document.getElementById("vaultLockBtn").style.display = "inline-flex";
 
-    const fields = [
+    const group1 = [
       { label: "華航訂位代號 (PNR)", val: secret.flightPnr },
       { label: "兩國 Airbnb 預訂代碼", val: secret.airbnbCode },
       { label: "兩國 Airbnb 房號", val: secret.airbnbRoom },
-      { label: "房門密碼 (Password)", val: secret.airbnbPassword },
+      { label: "兩國房門密碼 (Password)", val: secret.airbnbPassword },
       { label: "兩國 Airbnb 完整地址", val: secret.airbnbAddress, isAddr: true }
     ];
 
-    el.innerHTML = `<div class="vault-grid">${fields.map((f, i) => `
-      <div class="vault-field">
-        <label>${f.label}</label>
-        <div class="vault-val-row">
-          <code>${f.val}</code>
-          <button class="btn copy-secret-btn" data-idx="${i}" style="padding:4px 8px;font-size:0.75rem;">複製</button>
-        </div>
-        ${f.isAddr ? `<a class="btn btn-map" style="margin-top:8px;padding:4px 9px;font-size:0.75rem;" href="${gmapsUrl(f.val)}" target="_blank" rel="noopener">🗺️ 精準地址導航</a>` : ""}
-      </div>
-    `).join("")}</div>`;
+    const group2 = secret.kiyoRoom ? [
+      { label: "Kiyo Skytree 房號", val: secret.kiyoRoom },
+      { label: "1F 大門自動鎖密碼", val: secret.kiyoEntrance, note: secret.kiyoEntranceNote, copyVal: secret.kiyoEntrance.replace(/\D/g, "") },
+      { label: "3F 鑰匙密碼盒", val: secret.kiyoKeybox, note: secret.kiyoKeyboxNote },
+      { label: "聯絡電話 ①", val: secret.kiyoPhones[0], isPhone: true },
+      { label: "聯絡電話 ②", val: secret.kiyoPhones[1], isPhone: true },
+      { label: "飯店地址", val: secret.kiyoAddress, isAddr: true }
+    ] : [];
+
+    const allFields = [...group1, ...group2];
+
+    const renderGroup = (title, items, offset) => `
+      <div style="margin-top:14px;font-size:0.86rem;font-weight:800;color:#93c5fd;">${title}</div>
+      <div class="vault-grid">${items.map((f, idx) => {
+        const i = offset + idx;
+        return `
+          <div class="vault-field">
+            <label>${f.label}</label>
+            <div class="vault-val-row">
+              <code>${f.val}</code>
+              <button class="btn copy-secret-btn" data-idx="${i}" style="padding:4px 8px;font-size:0.75rem;">複製</button>
+            </div>
+            ${f.note ? `<div style="font-size:0.75rem;color:#cbd5e1;margin-top:4px;">💡 ${f.note}</div>` : ""}
+            ${f.isAddr ? `<a class="btn btn-map" style="margin-top:8px;padding:4px 9px;font-size:0.75rem;" href="${gmapsUrl(f.val)}" target="_blank" rel="noopener">🗺️ 精準地址導航</a>` : ""}
+            ${f.isPhone ? `<a class="btn btn-link" style="margin-top:8px;padding:4px 9px;font-size:0.75rem;" href="tel:${f.val}">📞 直接撥打</a>` : ""}
+          </div>
+        `;
+      }).join("")}</div>
+    `;
+
+    el.innerHTML =
+      renderGroup("✈️ 機票 ＆ 🏠 兩國 Airbnb（12/04–12/08）", group1, 0) +
+      (group2.length ? renderGroup("🏨 錦糸町 Kiyo Skytree Hotel（12/12–12/13）", group2, group1.length) : "") +
+      (secret.kiyoRules ? `<div style="margin-top:10px;padding:10px 12px;background:rgba(255,255,255,0.06);border-radius:10px;font-size:0.78rem;color:#e2e8f0;line-height:1.6;">📋 <strong>入住／退房須知：</strong>${secret.kiyoRules}</div>` : "");
 
     el.querySelectorAll(".copy-secret-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const f = fields[Number(btn.dataset.idx)];
-        copyText(f.val, f.label);
+        const f = allFields[Number(btn.dataset.idx)];
+        copyText(f.copyVal || f.val, f.label);
       });
     });
   }

@@ -9,9 +9,9 @@ window.TRIP_DATA = {
 
   // AES-256-GCM 加密的私密預訂資訊（不含任何明文密碼或訂位代號）
   encryptedVault: {
-    salt: "YH1Q9Xo0CRr0KOE4d/ugaQ==",
-    iv: "naEsgAX1LC7/aZyx",
-    data: "gL/Tzr9ytq25wgdFrWlyPxxB+A4Sa6ZfMpGc4D8ibOHc3Ad1RS1TgkF+tNEVuPkrQlQ9olzizpZY8gw5Vtecjka4yAzIxUZ3uBWt85NMwkorPPCWUoRTvTye4gNdP7RSDjO9B7OCNv+OccXn6yB4G7WXsDg8TF8R1i3DF2fEdyoHcAaKgmZ1b7yV/8tjwHf71QOkMb3COP3nyYQbWBcuJOxcN5lDoJajW1GqxAn2L/4W1HpW"
+    salt: "LHXV7nFQYB5x0d7gfORiNw==",
+    iv: "W+KyVJRcrgAIHzUm",
+    data: "ZA9fBRo9BuqUqX94GakS5zq8EockKjjML88HicDT+LsDzFNMQJQ/9ud+/Rkviclf0dvnOfG4EptzkWLqs7WNVC8/fwv8faOMmFy562tJBT+AVN+ZH/YBzr5TUiaoLcvNfQopH+OMA3tQxao6dOJUMi2YbJX16bnZNMfvOfSykLalHZccsoNUiuuoBbPro+R8ohHWINbI2aIggfQ7A0pOwF+ie2hICM98HylYOs/xM6GA9Y65r/x+x//K1fm2UtgPZSCbqVx+LAyQ2F483AP8LfiBdKrQC9CH5mmPCCZtuS85khhUlFmN45a1QKK0cdnSc3dL5rMxVeE9M4bseAzC/MYvVRISQeZEWUgAVssEgs2WkEXDvcc73mbCZlifTpiNd0aoo2rl7ocKxCJD9vk3IpBrg+DeGuieM1/NhSVeNt6ohP/WcR005ekf4Q0BpQGUCnap3/f9m3ypOExGSEPJfH+WfYsF+nRAPaTuPf2FCEWOi2NHTEN2xZSFM7osshNHatYbnfI78F31j5iCN6svz9uq+IAkbYDbVuUsdPvCw1J+sZUuw1kqM0euL5RykcB8hp/TcG4TDRZ3vVS/jaU2zY/lju0V5evIRHBbXIq/vltH220GQn8w0E1m25pjxI1q7gvoN3+638LvFlatMaiQhogO7hM+opEenMEYbx1Nyfzd9kXN7CTP9rYhBHeCfPyFIVuFP0/FYKFUBYrJluHJBrhr1hott3W2Sy9wysS6ieZl0Cp8ejxVzPWRVF2CntW1MaQ7Qyh0hnWaFMS+tbS8ayjVrrF7u8fPLxbbgbZjU4fiW6eaaVctbiP1FYpaV0wkFuAtoErGUBrKvtk8LDkPTZhnK+UsOMXN9i6mO6ENcXPm3D7FIDkhux5xAH17i/MbAdrn7HUcvLWJZndcXOFJlUXZ/XnockbXqgnGGYcduyei+wpKX2oWHD7ofwCIubfqDRxfxfJ8bqpF+KWsWPE1or91ebOi0VIF09HrOS/a+2257NQ="
   },
 
   flights: [
@@ -126,8 +126,8 @@ window.TRIP_DATA = {
       city: "東京・錦糸町",
       name: "Kiyo Skytree Hotel",
       price: "NTD 4,988",
-      breakfast: "不含早",
-      addressDisplay: "3-chōme-12-4 Kinshi, Sumida City, Tokyo 130-0013",
+      breakfast: "不含早｜16:00 後自助入住｜10:00 前退房（超時每 30 分 ¥1,000，最晚 12:00）｜全館禁菸",
+      addressDisplay: "Kinshi 3-12-4, Sumida-ku, Tokyo（房號、大門密碼、鑰匙盒密碼與聯絡電話請解鎖上方私密保險箱）",
       lat: 35.6997,
       lng: 139.8142,
       mapQuery: "3-chome-12-4 Kinshi, Sumida City, Tokyo 130-0013"
@@ -723,7 +723,7 @@ window.TRIP_DATA = {
           category: "transport",
           lat: 35.6997,
           lng: 139.8142,
-          notes: "仙台 18:31 發車 → 東京 20:04 抵達，轉總武快速線 8 分鐘到錦糸町入住 Kiyo Skytree Hotel（3-chōme-12-4 Kinshi）。",
+          notes: "仙台 18:31 發車 → 東京 20:04 抵達，轉總武快速線 8 分鐘到錦糸町入住 Kiyo Skytree Hotel（Kinshi 3-12-4，16:00 後自助入住、隔日 10:00 前退房）。房號、大門與鑰匙盒密碼請解鎖「🔒 密碼」查看。",
           mapQuery: "3-chome-12-4 Kinshi, Sumida City, Tokyo 130-0013"
         }
       ]
