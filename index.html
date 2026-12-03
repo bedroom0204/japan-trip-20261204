@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>2026 冬遊日本｜東京・青森・函館・仙台 互動行程</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>❄️ 2026 冬遊日本</h1>
+        <p>12/04 — 12/13｜東京・青森・函館・仙台</p>
+      </div>
+
+      <nav class="desktop-tabs" aria-label="主選單">
+        <button class="icon-btn" data-tab="itinerary">📅 每日行程</button>
+        <button class="icon-btn" data-tab="map">🗺️ 全區地圖</button>
+        <button class="icon-btn" data-tab="shopping">🛍️ 必買清單</button>
+        <button class="icon-btn" data-tab="info">🏨 交通住宿</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openCalcBtn" title="日幣匯率換算">💴 換算</button>
+        <button class="icon-btn" id="openVaultBtn" title="私密預訂資訊">🔒 密碼</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: ITINERARY -->
+    <section id="view-itinerary" class="view-section active">
+      <div class="day-strip" id="dayStrip"></div>
+
+      <div class="itinerary-layout">
+        <div class="itinerary-col">
+          <div id="dayBanner" class="day-banner"></div>
+          <div id="spotList" class="spot-list"></div>
+        </div>
+
+        <div class="map-col">
+          <div class="inline-map-card">
+            <div class="inline-map-bar">
+              <span id="inlineMapTitle">📍 當日景點地圖</span>
+              <button class="btn" style="padding:4px 9px;font-size:0.75rem;" id="expandMapBtn">展開大地圖</button>
+            </div>
+            <div id="inlineMap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FULL MAP -->
+    <section id="view-map" class="view-section">
+      <div class="day-strip" id="mapFilterStrip"></div>
+      <div id="fullMap"></div>
+    </section>
+
+    <!-- TAB 3: SHOPPING -->
+    <section id="view-shopping" class="view-section">
+      <div class="card">
+        <h3>🛍️ 必買清單進度</h3>
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--ink-muted);">
+          <span id="shopProgressText">已完成 0 / 0 項</span>
+          <button class="btn" id="resetShopBtn" style="padding:3px 9px;font-size:0.75rem;">重設勾選</button>
+        </div>
+        <div class="shop-progress-bar">
+          <div class="shop-progress-fill" id="shopProgressFill"></div>
+        </div>
+        <div class="add-item-row">
+          <input type="text" id="newShopInput" class="text-input" placeholder="臨時想到要買什麼？輸入後按新增..." />
+          <button class="btn btn-primary" id="addShopBtn">新增</button>
+        </div>
+      </div>
+
+      <div id="shoppingGroups"></div>
+
+      <div class="card">
+        <h3>📸 購物參考圖片（點擊放大）</h3>
+        <div class="photo-grid" id="refPhotoGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INFO (FLIGHTS, HOTELS, PASSES, VAULT) -->
+    <section id="view-info" class="view-section">
+      <div class="card vault-card" id="vaultCard">
+        <h3>🔒 私密預訂保險箱（AES-256 加密保護）</h3>
+        <p style="margin:0;font-size:0.85rem;color:#cbd5e1;" id="vaultHint">
+          機票訂位代號、Airbnb 預訂代碼、詳細門牌與房門密碼皆以 AES-256 加密存放，輸入 4 碼 PIN 即可於本機解鎖。
+        </p>
+        <div id="vaultUnlockedContent" style="display:none;"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="vaultToggleBtn">🔓 輸入 PIN 解鎖查看</button>
+          <button class="btn" id="vaultLockBtn" style="display:none;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);">🔒 重新上鎖</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>✈️ 航班資訊（中華航空）</h3>
+        <div class="flight-grid" id="flightGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>🏨 住宿清單（共 9 晚）</h3>
+        <div id="hotelList"></div>
+      </div>
+
+      <div class="card">
+        <h3>🚅 交通票券與行前項目</h3>
+        <div id="passList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="行動版選單">
+    <button class="nav-item active" data-tab="itinerary">
+      <span class="nav-icon">📅</span>
+      <span>行程</span>
+    </button>
+    <button class="nav-item" data-tab="map">
+      <span class="nav-icon">🗺️</span>
+      <span>地圖</span>
+    </button>
+    <button class="nav-item" data-tab="shopping">
+      <span class="nav-icon">🛍️</span>
+      <span>必買</span>
+    </button>
+    <button class="nav-item" data-tab="info">
+      <span class="nav-icon">🏨</span>
+      <span>交通住宿</span>
+    </button>
+  </nav>
+
+  <!-- PIN Unlock Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;">🔒 解鎖私密預訂資訊</h3>
+      <p style="margin:0 0 14px;font-size:0.85rem;color:var(--ink-muted);">
+        請輸入 4 位數 PIN 碼以解密機票代號、Airbnb 預訂碼與房門密碼。
+      </p>
+      <input type="password" inputmode="numeric" maxlength="8" id="pinInput" class="text-input" style="width:100%;font-size:1.3rem;letter-spacing:0.3em;text-align:center;" placeholder="••••" />
+      <p id="pinError" style="color:var(--accent);font-size:0.82rem;margin:8px 0 0;display:none;">PIN 碼錯誤，請再試一次。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="btn" id="closePinModal">取消</button>
+        <button class="btn btn-primary" id="submitPinBtn">解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Currency Calculator Modal -->
+  <div class="modal-backdrop" id="calcModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px;">💴 日幣 ↔ 台幣 快速換算</h3>
+      <div style="display:grid;gap:10px;">
+        <label style="font-size:0.82rem;font-weight:700;">日幣 (JPY ¥)
+          <input type="number" inputmode="decimal" id="jpyInput" class="text-input" style="width:100%;margin-top:4px;font-size:1.15rem;" placeholder="例如 3900" />
+        </label>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--primary-light);padding:12px 14px;border-radius:12px;">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--primary);">約合台幣 (TWD)</span>
+          <strong id="twdOutput" style="font-size:1.35rem;color:var(--accent);">NT$ 0</strong>
+        </div>
+        <label style="font-size:0.78rem;color:var(--ink-muted);">匯率設定（1 JPY = ? TWD）
+          <input type="number" step="0.001" id="rateInput" class="text-input" style="width:110px;margin-left:8px;padding:5px 8px;" />
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn calc-quick" data-val="500">¥500</button>
+          <button class="btn calc-quick" data-val="1000">¥1,000</button>
+          <button class="btn calc-quick" data-val="3900">¥3,900</button>
+          <button class="btn calc-quick" data-val="5500">¥5,500 (免稅門檻)</button>
+          <button class="btn calc-quick" data-val="10000">¥10,000</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-primary" id="closeCalcModal">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal-box lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;">
+        <div>
+          <strong id="lightboxTitle" style="display:block;font-size:0.95rem;"></strong>
+          <small id="lightboxCaption" style="color:#cbd5e1;font-size:0.8rem;"></small>
+        </div>
+        <button class="btn" id="closeLightbox">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
